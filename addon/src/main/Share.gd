@@ -183,6 +183,26 @@ func share_file(a_path: String, a_mime_type: String, a_title: String, a_subject:
 		GmpLogger.log_error("%s plugin not initialized" % PLUGIN_SINGLETON_NAME)
 
 
+## Shares the content described by [param a_shared_data] via the system share sheet.
+## Use this to set options that the convenience methods above do not expose, such as the
+## iOS share sheet header link and preview image.[br][br]
+## [codeblock]
+## $Share.share_data(
+##     SharedData.new()
+##         .set_title("Join me in My Game!")
+##         .set_content("I scored 1200 points. https://example.com/game")
+##         .set_mime_type(Share.MIME_TYPE_TEXT)
+##         .set_link_url("https://example.com/game")
+##         .set_preview_texture(preload("res://icon.svg"))
+## )
+## [/codeblock]
+func share_data(a_shared_data: SharedData) -> void:
+	if _plugin_singleton != null:
+		_plugin_singleton.share(a_shared_data.get_raw_data())
+	else:
+		GmpLogger.log_error("%s plugin not initialized" % PLUGIN_SINGLETON_NAME)
+
+
 # ==============================================================================
 # Share-target API (new)
 # ==============================================================================

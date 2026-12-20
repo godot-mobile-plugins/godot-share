@@ -14,7 +14,7 @@ use_swift_runtime=true
 [dependencies]
 linked=[]
 embedded=[]
-system=[]
+system=["LinkPresentation.framework"]
 
 capabilities=[]
 

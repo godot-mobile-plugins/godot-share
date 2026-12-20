@@ -31,6 +31,7 @@ enum ShareTestData {
 	static let title    = "Godot Share Plugin Test"
 	static let subject  = "Unit-test subject line"
 	static let content  = "Hello from the iOS Share Plugin 🎮"
+	static let linkUrl  = "https://example.com/game"
 
 	// MARK: MIME types
 	static let plainMime  = "text/plain"

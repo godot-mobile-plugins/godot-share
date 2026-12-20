@@ -19,6 +19,8 @@ String const DATA_KEY_SUBJECT = "subject";
 String const DATA_KEY_CONTENT = "content";
 String const DATA_KEY_FILE_PATH = "file_path";
 String const DATA_KEY_MIME_TYPE = "mime_type";
+String const DATA_KEY_LINK_URL = "link_url";
+String const DATA_KEY_PREVIEW_IMAGE_PATH = "preview_image_path";
 
 // ── Signal names ──────────────────────────────────────────────────────────────
 
@@ -81,7 +83,9 @@ Error SharePlugin::share(const Dictionary &sharedData) {
 													subject:getNsStringOrNil(sharedData, DATA_KEY_SUBJECT)
 													content:getNsStringOrNil(sharedData, DATA_KEY_CONTENT)
 												   filePath:getNsStringOrNil(sharedData, DATA_KEY_FILE_PATH)
-												   mimeType:getNsStringOrNil(sharedData, DATA_KEY_MIME_TYPE)];
+												   mimeType:getNsStringOrNil(sharedData, DATA_KEY_MIME_TYPE)
+													linkUrl:getNsStringOrNil(sharedData, DATA_KEY_LINK_URL)
+										   previewImagePath:getNsStringOrNil(sharedData, DATA_KEY_PREVIEW_IMAGE_PATH)];
 
 		[shareInstance shareWithCompletionHandler:^(enum ShareResult result, NSString *_Nullable info) {
 			String godotInfo;
