@@ -1555,7 +1555,7 @@ Several workflows reference local composite actions under `.github/actions/` rat
 ./script/install.sh -t /path/to/your/project -z /path/to/SharePlugin-*.zip
 
 # Example
-./script/install.sh -t ~/MyGame -z release/SharePlugin-Multi-v6.0.zip
+./script/install.sh -t ~/MyGame -z release/SharePlugin-Multi-v6.1.zip
 ```
 
 ---
