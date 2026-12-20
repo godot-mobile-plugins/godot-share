@@ -58,6 +58,10 @@ layout_mode = 2
 placeholder_text = "Shared text"
 scroll_fit_content_height = true
 
+[node name="ShareTextButton" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=1738294051]
+layout_mode = 2
+text = "Share Text"
+
 [node name="ShareTextureButton" type="Button" parent="CanvasLayer/CenterContainer/VBoxContainer/VBoxContainer" unique_id=2147327869]
 layout_mode = 2
 text = "Share Texture"
@@ -73,6 +77,7 @@ layout_mode = 2
 [node name="Share" type="Node" parent="." unique_id=1021779052]
 script = ExtResource("3_i1lxr")
 
+[connection signal="pressed" from="CanvasLayer/CenterContainer/VBoxContainer/VBoxContainer/ShareTextButton" to="." method="_on_share_text_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/CenterContainer/VBoxContainer/VBoxContainer/ShareTextureButton" to="." method="_on_share_texture_button_pressed"]
 [connection signal="pressed" from="CanvasLayer/CenterContainer/VBoxContainer/VBoxContainer/ShareViewportButton" to="." method="_on_share_viewport_button_pressed"]
 [connection signal="share_canceled" from="Share" to="." method="_on_share_share_canceled"]
