@@ -194,6 +194,7 @@ No extra export configuration is needed. When `set_share_target(true)` is called
 - `share_texture(a_texture: Texture2D, a_title: String, a_subject: String, a_content: String)` - Shares text with an image generated from a `Texture2D`.
 - `share_viewport(a_viewport: Viewport, a_title: String, a_subject: String, a_content: String, a_flip_y: bool)` - Shares text with an image captured from a `Viewport`.
 - `share_file(a_path: String, a_mime_type: String, a_title: String, a_subject: String, a_content: String)` - Shares text along with a file at the specified path and MIME type.
+- `share_data(a_shared_data: SharedData)` - Shares the content described by a `SharedData` object. Use this to set options the methods above don't take, such as the iOS share sheet header's link and preview image.
 
 **Share-target methods:**
 
@@ -214,6 +215,8 @@ No extra export configuration is needed. When `set_share_target(true)` is called
 	- `file_path`: Path to the file being shared.
 	- `mime_type`: MIME type of the shared file.
 	- `custom_threshold`: Time in milliseconds after which the plugin considers the share flow completed (Android only).
+	- `link_url`: An http(s) URL shown in the share sheet header (iOS only). If no preview image is set, iOS fetches the page's preview image, waiting up to 3 seconds before it shows the share sheet. The URL is not added to the shared content.
+	- `preview_image_path`: Path to an image shown in the share sheet header (iOS only). The image is not shared. Set it with `set_preview_image_path()`, or use `set_preview_texture(texture)` to save a `Texture2D` to a temporary file and use that.
 
 ### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-share/main/addon/src/main/icon.png" width="16"> ReceivedSharedData
 - Wraps the data received when another app shares to this app (share-target mode).
@@ -242,6 +245,17 @@ No extra export configuration is needed. When `set_share_target(true)` is called
 	- Also check out: https://docs.godotengine.org/en/stable/tutorials/platform/android/android_plugin.html#troubleshooting
 
 ### iOS
+- **Share sheet header:** The header shows `title`, or `subject` if there is no title. It also shows the image from `preview_image_path`, or the image from `link_url` if no preview image is set, or the shared image if neither is set. `subject` is also used as the e-mail subject. Example:
+	```gdscript
+	$Share.share_data(
+		SharedData.new()
+			.set_title("Join me in My Game!")
+			.set_content("I scored 1200 points! https://example.com/game")
+			.set_mime_type(Share.MIME_TYPE_TEXT)
+			.set_link_url("https://example.com/game")
+			.set_preview_texture(preload("res://icon.svg"))
+	)
+	```
 - **Export settings:** The plugin must be enabled in the iOS export settings. For share-target mode, also enable **share_target/enable_share_target** in the export preset's Options tab.
 - **Share-target mode:** The app appears in the "Open With" row of the iOS share sheet for registered file types (text, images, video, audio, generic files). This is the maximum achievable within a single plugin bundle; full primary-row presence requires a separate Share Extension target.
 - **Received files:** Copied to `<Caches>/share_received/`. iOS clears this automatically when storage is low.
