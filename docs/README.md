@@ -13,6 +13,14 @@
 
 <br>
 
+<table>
+	<tr>
+		<td width="99999" align="center">Development of this project is entirely funded by the community. <b><a href="https://github.com/sponsors/cengiz-pz">Consider donating to support!</a></b></td>
+	</tr>
+</table>
+
+<br>
+
 # <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-share/main/addon/src/main/icon.png" width="24"> Godot Share Plugin
 
 Share Plugin allows sharing of text and images on Android and iOS platforms.
@@ -300,7 +308,7 @@ No extra export configuration is needed. When `set_share_target(true)` is called
 
 Developed by [Cengiz](https://github.com/cengiz-pz)
 
-Based on [Godot Mobile Plugin Template v7](https://github.com/godot-mobile-plugins/godot-plugin-template/tree/v7)
+Based on [Godot Mobile Plugin Template v9](https://github.com/godot-mobile-plugins/godot-plugin-template/tree/v9)
 
 Original repository: [Godot Share Plugin](https://github.com/godot-mobile-plugins/godot-share)
 
