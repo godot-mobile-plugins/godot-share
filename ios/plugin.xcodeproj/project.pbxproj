@@ -10,6 +10,7 @@
 		070E16DA2FCE915500BC74CA /* ShareFixtures.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070E16D92FCE915500BC74CA /* ShareFixtures.swift */; };
 		070E16DD2FCE916500BC74CA /* ActiveViewControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070E16DB2FCE916500BC74CA /* ActiveViewControllerTests.swift */; };
 		070E16DE2FCE916500BC74CA /* ShareTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 070E16DC2FCE916500BC74CA /* ShareTests.swift */; };
+		07A1B2C30000000000000001 /* ShareMetadataTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07A1B2C30000000000000002 /* ShareMetadataTests.swift */; };
 		0721C6A22F82629000A9BA75 /* libshare_plugin.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 90CAAA9424E71FF10013969F /* libshare_plugin.a */; };
 		0721C6C12F82639B00A9BA75 /* XCTest.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 0721C6C02F82639B00A9BA75 /* XCTest.framework */; platformFilter = ios; };
 		0795A1D52F34A90300AD567C /* Share.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0795A1CE2F34A90300AD567C /* Share.swift */; };
@@ -36,6 +37,7 @@
 		070E16D92FCE915500BC74CA /* ShareFixtures.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareFixtures.swift; sourceTree = "<group>"; };
 		070E16DB2FCE916500BC74CA /* ActiveViewControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveViewControllerTests.swift; sourceTree = "<group>"; };
 		070E16DC2FCE916500BC74CA /* ShareTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareTests.swift; sourceTree = "<group>"; };
+		07A1B2C30000000000000002 /* ShareMetadataTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShareMetadataTests.swift; sourceTree = "<group>"; };
 		0721C69E2F82629000A9BA75 /* share_plugin_tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = share_plugin_tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		0721C6C02F82639B00A9BA75 /* XCTest.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = XCTest.framework; path = Platforms/iPhoneOS.platform/Developer/Library/Frameworks/XCTest.framework; sourceTree = DEVELOPER_DIR; };
 		0795A1CD2F34A90300AD567C /* ActiveViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveViewController.swift; sourceTree = "<group>"; };
@@ -82,6 +84,7 @@
 			isa = PBXGroup;
 			children = (
 				070E16DB2FCE916500BC74CA /* ActiveViewControllerTests.swift */,
+				07A1B2C30000000000000002 /* ShareMetadataTests.swift */,
 				070E16DC2FCE916500BC74CA /* ShareTests.swift */,
 			);
 			path = unit;
@@ -96,7 +99,7 @@
 			path = test;
 			sourceTree = "<group>";
 		};
-		07C98E092F3348BA002D3480 /* src */ = {
+		502567EB0F1E0CC8E6074426 /* main */ = {
 			isa = PBXGroup;
 			children = (
 				07D855C12FD825AB00B5CC05 /* ReceivedSharedData.swift */,
@@ -109,13 +112,21 @@
 				0795A1D22F34A90300AD567C /* share_plugin_bootstrap.mm */,
 				0795A1D32F34A90300AD567C /* share_plugin-Bridging-Header.h */,
 			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		07C98E092F3348BA002D3480 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				502567EB0F1E0CC8E6074426 /* main */,
+				073E18702F835E0400D42B57 /* test */,
+			);
 			path = src;
 			sourceTree = "<group>";
 		};
 		90CAAA8B24E71FF10013969F = {
 			isa = PBXGroup;
 			children = (
-				073E18702F835E0400D42B57 /* test */,
 				07C98E092F3348BA002D3480 /* src */,
 				90CAAA9524E71FF10013969F /* Products */,
 				90CAAAA824E72A8A0013969F /* Frameworks */,
@@ -233,6 +244,7 @@
 			files = (
 				070E16DA2FCE915500BC74CA /* ShareFixtures.swift in Sources */,
 				070E16DD2FCE916500BC74CA /* ActiveViewControllerTests.swift in Sources */,
+				07A1B2C30000000000000001 /* ShareMetadataTests.swift in Sources */,
 				070E16DE2FCE916500BC74CA /* ShareTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -271,8 +283,8 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/share_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -338,6 +350,7 @@
 					"$(inherited)",
 					"-undefined",
 					dynamic_lookup,
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
@@ -371,8 +384,8 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/share_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -429,6 +442,7 @@
 					"$(inherited)",
 					"-undefined",
 					dynamic_lookup,
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
@@ -567,7 +581,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -633,7 +647,7 @@
 				PRODUCT_MODULE_NAME = share_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/share_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/share_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "share_plugin-Swift.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
@@ -650,7 +664,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -707,7 +721,7 @@
 				PRODUCT_MODULE_NAME = share_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/share_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/share_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "share_plugin-Swift.h";
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
